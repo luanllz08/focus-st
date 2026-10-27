@@ -155,6 +155,16 @@
             line-height: 1.5;
         }
 
+        .quiz-info-left .quiz-meta {
+            margin-top: 8px;
+
+            color: var(--vermelho-claro);
+
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
         /* =========================
            BOTÃO INICIAR QUIZ
         ========================= */
@@ -213,6 +223,312 @@
         }
 
         /* =========================
+           AÇÕES DO CARD
+        ========================= */
+        .quiz-card-acoes {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 10px;
+        }
+
+        .btn-secundario {
+            padding: 10px 20px;
+
+            border: 1px solid #333333;
+
+            border-radius: 8px;
+
+            background: transparent;
+
+            color: #b3b3b3;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            text-align: center;
+
+            text-decoration: none;
+
+            cursor: pointer;
+
+            transition:
+                color 0.2s,
+                border-color 0.2s,
+                background-color 0.2s;
+        }
+
+        .btn-secundario:hover {
+            color: #ffffff;
+
+            border-color: var(--vermelho);
+
+            background: rgba(255, 0, 0, 0.08);
+        }
+
+        /* =========================
+           PAINEL DO QUIZ
+        ========================= */
+        .quiz-panel {
+            background: rgba(30, 10, 10, 0.55);
+
+            border: 1px solid #550000;
+
+            border-radius: 16px;
+
+            padding: 30px;
+        }
+
+        .quiz-panel-topo {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 22px;
+        }
+
+        .quiz-voltar {
+            padding: 0;
+
+            border: none;
+
+            background: none;
+
+            color: #b3b3b3;
+
+            font-size: 13px;
+
+            cursor: pointer;
+
+            transition: color 0.2s;
+        }
+
+        .quiz-voltar:hover {
+            color: #ffffff;
+        }
+
+        .quiz-progresso {
+            color: var(--vermelho-claro);
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            letter-spacing: 0.5px;
+
+            text-transform: uppercase;
+
+            white-space: nowrap;
+        }
+
+        .quiz-tema {
+            color: #ffffff;
+
+            font-size: 1.1rem;
+
+            margin: 12px 0 20px;
+        }
+
+        .quiz-enunciado {
+            color: #e0e0e0;
+
+            font-size: 1.05rem;
+
+            line-height: 1.6;
+
+            margin-bottom: 20px;
+        }
+
+        .quiz-opcoes {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 10px;
+        }
+
+        .quiz-opcao {
+            padding: 14px 16px;
+
+            border: 1px solid #333333;
+
+            border-radius: 10px;
+
+            background: #1a1a1a;
+
+            color: #dddddd;
+
+            font-size: 14px;
+
+            text-align: left;
+
+            cursor: pointer;
+
+            transition:
+                border-color 0.2s,
+                color 0.2s,
+                background-color 0.2s;
+        }
+
+        .quiz-opcao:hover:not(:disabled) {
+            border-color: var(--vermelho);
+
+            color: #ffffff;
+
+            background: #222222;
+        }
+
+        .quiz-opcao:focus-visible {
+            outline: 2px solid var(--vermelho-claro);
+
+            outline-offset: 2px;
+        }
+
+        .quiz-opcao:disabled {
+            cursor: default;
+        }
+
+        .quiz-opcao.correta {
+            border-color: #2e9e5b;
+
+            background: rgba(46, 158, 91, 0.16);
+
+            color: #ffffff;
+        }
+
+        .quiz-opcao.incorreta {
+            border-color: #c0392b;
+
+            background: rgba(192, 57, 43, 0.18);
+
+            color: #ffffff;
+        }
+
+        .quiz-feedback {
+            display: none;
+
+            margin-top: 18px;
+
+            padding: 14px 16px;
+
+            border-radius: 10px;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+        }
+
+        .quiz-feedback.visivel {
+            display: block;
+        }
+
+        .quiz-feedback.acerto {
+            border: 1px solid #2e9e5b;
+
+            background: rgba(46, 158, 91, 0.12);
+
+            color: #c8f7d8;
+        }
+
+        .quiz-feedback.erro {
+            border: 1px solid #c0392b;
+
+            background: rgba(192, 57, 43, 0.12);
+
+            color: #ffd0cb;
+        }
+
+        .quiz-acoes {
+            display: flex;
+
+            justify-content: flex-end;
+
+            margin-top: 20px;
+        }
+
+        /* =========================
+           RESULTADO
+        ========================= */
+        .quiz-resultado {
+            text-align: center;
+        }
+
+        .quiz-resultado .subject-tag {
+            display: inline-block;
+
+            padding: 4px 10px;
+
+            background: var(--vermelho);
+
+            color: #ffffff;
+
+            font-size: 11px;
+
+            border-radius: 20px;
+
+            font-weight: bold;
+
+            text-transform: uppercase;
+        }
+
+        .quiz-resultado h2 {
+            color: #ffffff;
+
+            font-size: 1.4rem;
+
+            margin: 12px 0 5px;
+        }
+
+        .quiz-resultado-tema {
+            color: #b3b3b3;
+
+            font-size: 14px;
+
+            margin-bottom: 20px;
+        }
+
+        .quiz-placar {
+            color: #e0e0e0;
+
+            font-size: 1rem;
+
+            margin-bottom: 5px;
+        }
+
+        .quiz-percentual {
+            color: var(--vermelho-claro);
+
+            font-size: 2.6rem;
+
+            font-weight: bold;
+
+            margin-bottom: 10px;
+        }
+
+        .quiz-resultado-mensagem {
+            color: #aaaaaa;
+
+            font-size: 14px;
+
+            margin-bottom: 25px;
+        }
+
+        .quiz-resultado-acoes {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            justify-content: center;
+
+            gap: 10px;
+        }
+
+        /* =========================
            RESPONSIVIDADE
         ========================= */
         @media (max-width: 600px) {
@@ -223,6 +539,10 @@
                 align-items: flex-start;
 
                 gap: 20px;
+            }
+
+            .quiz-card-acoes {
+                width: 100%;
             }
 
             .btn-start-quiz {
@@ -261,109 +581,8 @@
 
     </div>
 
-    <script>
-
-        // Histórico sincronizado com a tela de pesquisa
-        const historicoDoUsuario = [
-            "Análise Sintática",
-            "Equação do 2º Grau"
-        ];
-
-        // Banco de dados interno contendo os quizzes
-        const bancoDeQuizzes = {
-
-            "análise sintática": {
-
-                materia: "Gramática",
-
-                titulo:
-                    "Quiz: Uso da Crase e Regência Verbal",
-
-                detalhes:
-                    "Teste seus conhecimentos sobre as regras do acento grave e regência no Português Padrão."
-            },
-
-            "equação do 2º grau": {
-
-                materia: "Matemática",
-
-                titulo:
-                    "Quiz: Funções Quadráticas e Gráficos de Parábolas",
-
-                detalhes:
-                    "Resolva problemas envolvendo a fórmula de Bhaskara, raízes e os pontos do vértice da parábola."
-            }
-        };
-
-
-        function carregarQuizzesCustomizados() {
-
-            const container =
-                document.getElementById('quizContainer');
-
-            let htmlGerado = "";
-
-
-            historicoDoUsuario.forEach(termo => {
-
-                const termoFormatado =
-                    termo.toLowerCase().trim();
-
-
-                if (bancoDeQuizzes[termoFormatado]) {
-
-                    const dadosQuiz =
-                        bancoDeQuizzes[termoFormatado];
-
-
-                    htmlGerado += `
-
-                        <div class="quiz-box-card">
-
-                            <div class="quiz-info-left">
-
-                                <span class="subject-tag">
-                                    ${dadosQuiz.materia}
-                                </span>
-
-                                <h2>
-                                    ${dadosQuiz.titulo}
-                                </h2>
-
-                                <p>
-                                    ${dadosQuiz.detalhes}
-                                </p>
-
-                            </div>
-
-
-                            <button class="btn-start-quiz">
-                                Iniciar Quiz
-                            </button>
-
-                        </div>
-
-                    `;
-                }
-
-            });
-
-
-            if (htmlGerado !== "") {
-
-                container.innerHTML =
-                    htmlGerado;
-
-            }
-
-        }
-
-
-        // Inicializa os dados na tela
-        window.onload =
-            carregarQuizzesCustomizados;
-
-    </script>
+    <script src="js/conta.js"></script>
+    <script src="js/quiz.js"></script>
 
 </body>
 </html>

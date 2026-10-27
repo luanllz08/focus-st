@@ -16,6 +16,9 @@ function autenticar(req, res, next) {
     if (err.name === 'TokenExpiredError') {
       return res.status(401).json({ erro: 'Sessão expirada, faça login novamente.' });
     }
+    if (err.name === 'TokenRevogadoError') {
+      return res.status(401).json({ erro: 'Sessão encerrada, faça login novamente.' });
+    }
     return res.status(401).json({ erro: 'Token inválido ou expirado.' });
   }
 }

@@ -2,6 +2,23 @@
   const form = document.getElementById('loginForm');
   const errorDiv = document.getElementById('error');
   const btnSubmit = document.getElementById('btnSubmit');
+  const config = window.APP_CONFIG || {};
+
+  function mostrarErro(mensagem) {
+    errorDiv.textContent = mensagem;
+    errorDiv.style.display = 'block';
+  }
+
+  function concluirLogin(data) {
+    localStorage.setItem('focus_stt_token', data.token);
+    localStorage.setItem('focus_stt_user', JSON.stringify(data.user));
+    window.location.href = '/admin/dashboard';
+  }
+
+  function restaurarFormulario() {
+    btnSubmit.disabled = false;
+    btnSubmit.textContent = 'Entrar';
+  }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -14,12 +31,9 @@
 
     try {
       const data = await API.post('/auth/login', { email, password });
-      localStorage.setItem('focus_stt_token', data.token);
-      localStorage.setItem('focus_stt_user', JSON.stringify(data.user));
-      window.location.href = '/admin/dashboard';
+      concluirLogin(data);
     } catch (err) {
-      errorDiv.textContent = err.mensagem || 'Credenciais inválidas.';
-      errorDiv.style.display = 'block';
+      mostrarErro(err.mensagem || 'Credenciais inválidas.');
       btnSubmit.disabled = false;
       btnSubmit.textContent = 'Entrar';
     }

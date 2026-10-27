@@ -1,7 +1,49 @@
+# ============================================
+# Dependências
+# ============================================
 node_modules/
+
+# ============================================
+# Variáveis de ambiente (segredos, portas e URLs)
+# O arquivo .env NUNCA deve ser versionado.
+# ============================================
 .env
-database/*.db
-database/*.db-wal
-database/*.db-shm
+.env.*
+!.env.example
+
+# ============================================
+# Banco de dados local (SQLite)
+# ============================================
+database/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# ============================================
+# Certificados e chaves
+# ============================================
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+secrets/
+
+# ============================================
+# Logs, temporários e caches
+# ============================================
 *.log
+npm-debug.log*
+tmp/
+temp/
+.cache/
+
+# ============================================
+# Sistema operacional e editores
+# ============================================
 .DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -77,7 +77,7 @@
     btnEnviar.textContent = 'Enviando...';
 
     try {
-      const resposta = await api.post('/api/atendimentos', payload);
+      const resposta = await api.post('/atendimentos', payload);
       Toast.mostrar('Atendimento criado com sucesso!', 'sucesso');
       form.reset();
       camposVinculados.forEach(id => {
@@ -85,8 +85,8 @@
         if (el) el.classList.remove('valido', 'invalido');
       });
     } catch (erro) {
-      if (erro.status === 400 && erro.detalhes && erro.detalhes.length) {
-        erro.detalhes.forEach(d => Toast.mostrar(d.mensagem, 'erro'));
+      if (erro.status === 400 && erro.erros && erro.erros.length) {
+        erro.erros.forEach(d => Toast.mostrar(d.mensagem, 'erro'));
       } else {
         Toast.mostrar(erro.mensagem || 'Erro ao enviar. Tente novamente.', 'erro');
       }

@@ -3,12 +3,17 @@ const AuditoriaModel = require('../models/auditoriaModel');
 const { compararSenhas, gerarToken } = require('../utils/seguranca');
 const { AcaoAuditoria } = require('../utils/enums');
 
+function criarErro(mensagem, status, codigo) {
+  const erro = new Error(mensagem);
+  erro.status = status;
+  if (codigo) erro.codigo = codigo;
+  return erro;
+}
+
 const AuthService = {
   async autenticar(email, password, meta) {
     if (!email || !password) {
-      const erro = new Error('Preencha e-mail e senha.');
-      erro.status = 400;
-      throw erro;
+      throw criarErro('Preencha e-mail e senha.', 400);
     }
 
     const usuario = UsuarioModel.buscarPorEmail(email);
@@ -20,9 +25,7 @@ const AuthService = {
         ip_origem: meta.ip,
         user_agent: meta.userAgent,
       });
-      const erro = new Error('E-mail ou senha incorretos.');
-      erro.status = 401;
-      throw erro;
+      throw criarErro('E-mail ou senha incorretos.', 401);
     }
 
     const senhaValida = await compararSenhas(password, usuario.password_hash);
@@ -34,12 +37,10 @@ const AuthService = {
         ip_origem: meta.ip,
         user_agent: meta.userAgent,
       });
-      const erro = new Error('E-mail ou senha incorretos.');
-      erro.status = 401;
-      throw erro;
+      throw criarErro('E-mail ou senha incorretos.', 401);
     }
 
-    const token = gerarToken({
+    const { token } = gerarToken({
       userId: usuario.id,
       role: usuario.role,
     });

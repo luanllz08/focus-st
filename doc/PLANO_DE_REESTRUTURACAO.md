@@ -54,7 +54,7 @@ focus stt/
 ├── legado/                                 ← App educacional Focus antiga (movida, não apagada)
 │   ├── index.html, cadastro.html, interface.html,
 │   ├── sala.html, quiz.html, pesquisa.html,
-│   ├── amigos.html, contas.html,
+│   ├── amigos.html,
 │   └── *_jpeg/png imagens
 │
 ├── public/                                 ← MÓDULO 01 – Frontend
@@ -186,6 +186,32 @@ focus stt/
 | Conflito de nomes (index.html) | index.html novo criado em `/public`; o antigo vai para `/legado` |
 | Erro de conexão com banco | Usar SQLite (sem server) por padrão em dev; pool configurável |
 | Ambiguidade nos requisitos | Seguir estritamente `requisitos_de_sistema.md` e `escopo_do_projeto.md` |
+
+---
+
+## 7. Adendo — Separação Frontend/Backend e Isolamento de Segredos (20/10/2026)
+
+**Decisão:** a camada de frontend passa de `public/` para `frontend/`, e toda configuração sensível
+(segredos, portas, hosts, limites) passa a residir exclusivamente no arquivo `.env`.
+
+| Item | Antes | Depois |
+|------|-------|--------|
+| Frontend | `public/` | `frontend/` (servido via `FRONTEND_DIR`) |
+| Configuração | `process.env` com fallbacks inseguros | `server/config/env.js` com validação e falha rápida em produção |
+| Segredos | `.env` com valores placeholder | `.env` gerado por `npm run secrets:generate` (permissão `600`, fora do Git) |
+| API | Sem proteção CSRF | Double submit cookie assinado (RSNF-SEG-06) |
+| JWT | `HS256` + expiração | `HS256` + `issuer`/`audience`/`jti` + revogação no logout |
+| CORS | Origem única fixa | Allowlist por `CORS_ORIGIN` + same-origin automático + 403 explícito |
+| Headers | `helmet()` padrão | CSP, HSTS condicional, `X-XSS-Protection`, `Cross-Origin-*`, `X-Request-Id` |
+
+**Impacto nos requisitos:** RSNF-SEG-01 a RSNF-SEG-08 e RSNF-ARC-07 permanecem integralmente
+atendidos; a proteção CSRF (RSNF-SEG-06), antes mapeada para `middlewares/csrf.js`, foi implementada
+em `server/middlewares/csrf.js`. O código de `public/` foi migrado para `frontend/` sem alteração
+funcional, exceto pelo alinhamento do contrato de erros da API e pela inclusão do token CSRF.
+
+**Procedimento de configuração:** `npm run secrets:generate` sincroniza o `.env` com o
+`.env.example`, gera `JWT_SECRET` (64 caracteres hexadecimais) e `SEED_ADMIN_PASSWORD` (20+ caracteres)
+e garante a proteção do arquivo pelo `.gitignore`.
 
 ---
 

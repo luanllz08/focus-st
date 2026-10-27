@@ -9,6 +9,7 @@
     "db:init": "node migrations/run.js",
     "db:seed": "node seeds/run.js",
     "db:setup": "npm run db:init && npm run db:seed",
+    "secrets:generate": "node scripts/gerar-secrets.js",
     "test": "node --test server/**/*.test.js"
   },
   "keywords": ["gestao", "atendimentos", "nodejs", "express", "sqlite"],

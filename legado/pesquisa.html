@@ -356,6 +356,166 @@
             border-color: var(--vermelho);
         }
 
+        /* =========================
+           RESULTADOS DA PESQUISA
+           (estilos mínimos para exibir
+           os resultados reais vindos
+           das fontes externas)
+        ========================= */
+        .lista-resultados {
+            display: flex;
+            flex-direction: column;
+
+            gap: 20px;
+        }
+
+        .lista-resultados:empty {
+            display: none;
+        }
+
+        .result-card .result-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+
+            gap: 8px 14px;
+
+            margin-bottom: 15px;
+
+            font-size: 12px;
+
+            color: #8f8f8f;
+        }
+
+        .result-card .result-meta .fonte {
+            color: var(--vermelho-claro);
+            font-weight: 600;
+        }
+
+        .result-card .result-meta .result-url {
+            color: #8f8f8f;
+            text-decoration: none;
+
+            word-break: break-all;
+        }
+
+        .result-card .result-meta .result-url:hover {
+            color: var(--vermelho);
+        }
+
+        .result-card .result-extra {
+            color: #6f6f6f;
+        }
+
+        .result-card .result-thumb {
+            display: block;
+
+            width: 100%;
+            max-width: 280px;
+
+            margin-bottom: 14px;
+
+            border-radius: 12px;
+
+            border: 1px solid #550000;
+        }
+
+        .result-card .acoes-resultado {
+            display: block;
+        }
+
+        .result-card .acoes-resultado .btn-card + .btn-card {
+            margin-left: 10px;
+        }
+
+        .result-card .favorite-star.inativo {
+            color: #4d4d4d;
+        }
+
+        .busca-mensagem {
+            background: rgba(30, 10, 10, 0.55);
+
+            padding: 25px;
+
+            border-radius: 16px;
+
+            border: 1px solid #550000;
+
+            color: #aaaaaa;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+        }
+
+        .busca-mensagem h3 {
+            color: var(--branco);
+
+            font-size: 1.1rem;
+
+            margin-bottom: 10px;
+        }
+
+        .busca-mensagem p {
+            margin-bottom: 0;
+        }
+
+        .busca-mensagem .busca-acoes {
+            display: flex;
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-top: 18px;
+        }
+
+        .busca-aviso {
+            padding: 18px 22px;
+
+            font-size: 13px;
+        }
+
+        .busca-aviso p {
+            margin-bottom: 6px;
+        }
+
+        .busca-carregando {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            color: #cccccc;
+        }
+
+        .busca-carregando::before {
+            content: "";
+
+            width: 18px;
+            height: 18px;
+
+            border-radius: 50%;
+
+            border: 2px solid #550000;
+            border-top-color: var(--vermelho);
+
+            animation: buscaGiro 0.8s linear infinite;
+        }
+
+        @keyframes buscaGiro {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .busca-filtros {
+            font-size: 12px;
+
+            color: #8f8f8f;
+
+            letter-spacing: 0.4px;
+        }
+
         /* Responsividade */
         @media (max-width: 768px) {
 
@@ -395,10 +555,11 @@
             <input
                 type="text"
                 class="search-input"
+                id="campoBusca"
                 placeholder="Digite o tema, matéria ou palavra-chave (ex: Crase, Funções Afins, Sintaxe)..."
             >
 
-            <button class="btn-search">
+            <button class="btn-search" id="botaoBusca" type="button">
                 Pesquisar
             </button>
 
@@ -414,22 +575,22 @@
                     <h3>Tipo de Material</h3>
 
                     <label>
-                        <input type="checkbox" checked>
+                        <input type="checkbox" id="filtroArtigos" data-tipo="artigo">
                         Artigos Científicos
                     </label>
 
                     <label>
-                        <input type="checkbox">
+                        <input type="checkbox" id="filtroVideos" data-tipo="video">
                         Vídeo-Aulas
                     </label>
 
                     <label>
-                        <input type="checkbox">
+                        <input type="checkbox" id="filtroResumos" data-tipo="resumo">
                         Resumos / PDFs
                     </label>
 
                     <label>
-                        <input type="checkbox">
+                        <input type="checkbox" id="filtroExercicios" data-tipo="exercicio">
                         Exercícios
                     </label>
 
@@ -440,17 +601,17 @@
                     <h3>Grande Área</h3>
 
                     <label>
-                        <input type="checkbox">
+                        <input type="checkbox" id="areaExatas" data-area="exatas">
                         Exatas & Engenharia
                     </label>
 
                     <label>
-                        <input type="checkbox">
+                        <input type="checkbox" id="areaBiologicas" data-area="biologicas">
                         Biológicas & Saúde
                     </label>
 
                     <label>
-                        <input type="checkbox">
+                        <input type="checkbox" id="areaHumanas" data-area="humanas">
                         Humanas & Sociais
                     </label>
 
@@ -461,17 +622,17 @@
                     <h3>Nível de Ensino</h3>
 
                     <label>
-                        <input type="checkbox">
+                        <input type="checkbox" id="nivelMedio" data-nivel="ensino-medio">
                         Ensino Médio
                     </label>
 
                     <label>
-                        <input type="checkbox">
+                        <input type="checkbox" id="nivelVestibular" data-nivel="vestibular">
                         Vestibular / ENEM
                     </label>
 
                     <label>
-                        <input type="checkbox">
+                        <input type="checkbox" id="nivelSuperior" data-nivel="superior">
                         Ensino Superior
                     </label>
 
@@ -507,61 +668,17 @@
 
                 </div>
 
-                <!-- Card Gramática -->
-                <article class="result-card">
-
-                    <span class="favorite-star">★</span>
-
-                    <span class="tag">
-                        Gramática
-                    </span>
-
-                    <h2>
-                        Uso da Crase e Regência Verbal no Português Padrão
-                    </h2>
-
-                    <p>
-                        Guia completo focado nas regras obrigatórias, facultativas
-                        e nos casos proibidos do uso do acento grave. Inclui exemplos
-                        práticos voltados para redações de vestibulares e concursos públicos.
-                    </p>
-
-                    <a href="#" class="btn-card">
-                        Acessar Conteúdo
-                    </a>
-
-                </article>
-
-                <!-- Card Matemática -->
-                <article class="result-card">
-
-                    <span class="favorite-star">★</span>
-
-                    <span class="tag">
-                        Matemática
-                    </span>
-
-                    <h2>
-                        Estudo das Funções Quadráticas e Gráficos de Parábolas
-                    </h2>
-
-                    <p>
-                        Entenda o comportamento das equações de segundo grau,
-                        como calcular as raízes usando a fórmula de Bhaskara
-                        e a análise dos pontos de máximo e mínimo do vértice da parábola.
-                    </p>
-
-                    <a href="#" class="btn-card">
-                        Acessar Conteúdo
-                    </a>
-
-                </article>
+                <!-- Resultados da pesquisa (preenchidos por js/pesquisa.js) -->
+                <div id="listaResultados" class="lista-resultados"></div>
 
             </main>
 
         </div>
 
     </div>
+
+    <script src="js/conta.js"></script>
+    <script src="js/pesquisa.js"></script>
 
 </body>
 </html>
