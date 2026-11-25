@@ -536,6 +536,7 @@
             }
         }
     </style>
+<style>body.light{background:#f5f5f5 !important;color:#111 !important;}</style>
 </head>
 
 <body>
@@ -680,5 +681,6 @@
     <script src="js/conta.js"></script>
     <script src="js/pesquisa.js"></script>
 
+<script>if(localStorage.getItem("focus_theme")==="light")document.body.classList.add("light");</script>
 </body>
 </html>

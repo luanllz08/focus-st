@@ -21,11 +21,15 @@ const Dashboard = (() => {
     const token = API.getToken();
     if (!token) { window.location.href = '/admin/login'; return; }
 
-    const userRaw = localStorage.getItem('focus_stt_user');
-    if (userRaw) {
-      const user = JSON.parse(userRaw);
-      document.getElementById('usuarioInfo').textContent = `Olá, ${user.name}`;
-    }
+    const lang = localStorage.getItem('focus_stt_lang') || 'pt';
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+    document.querySelectorAll('.btn-lang').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const l = btn.dataset.lang;
+        localStorage.setItem('focus_stt_lang', l);
+        document.documentElement.lang = l === 'pt' ? 'pt-BR' : l;
+      });
+    });
 
     document.getElementById('btnLogout').addEventListener('click', () => {
       localStorage.removeItem('focus_stt_token');

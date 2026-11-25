@@ -1,4 +1,4 @@
-# Requisitos de Usuário — Sistema Focus STT
+-# Requisitos de Usuário — Sistema Focus STT
 
 **Projeto:** Focus STT — Plataforma Full-Stack de Gestão de Atendimentos  
 **Normas de Referência:** OMG UML 2.5.1, ISO/IEC/IEEE 29148:2018, ISO/IEC 25010  

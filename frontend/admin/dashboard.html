@@ -6,12 +6,60 @@
   <title>Focus STT — Painel Administrativo</title>
   <link rel="stylesheet" href="../css/admin.css">
   <link rel="stylesheet" href="../css/componentes.css">
+  <script src="../js/tema.js"></script>
+  <style>
+    .admin-topbar {
+      position: fixed;
+      top: 12px;
+      right: 16px;
+      z-index: 10000;
+    }
+    .admin-topbar .btn-tema {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+    }
+    [data-theme="light"] .admin-topbar .btn-tema {
+      background: rgba(255,255,255,0.9);
+      border-color: rgba(0,0,0,0.1);
+    }
+    body.admin-body {
+      padding-top: 70px;
+    }
+    .admin-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+    }
+    .container {
+      margin-top: 24px;
+    }
+    @media (max-width: 768px) {
+      .admin-topbar {
+        top: 8px;
+        right: 10px;
+      }
+      body.admin-body {
+        padding-top: 64px;
+      }
+    }
+  </style>
 </head>
 <body class="admin-body">
+  <div class="admin-topbar">
+    <button id="btnTema" class="btn-tema" type="button" aria-label="Alternar tema" title="Alternar tema">🌙</button>
+  </div>
+
   <header class="admin-header">
     <h1>Focus STT — Painel Administrativo</h1>
-    <div>
-      <span class="usuario-info" id="usuarioInfo"></span>
+    <div class="lang-switcher">
+      <button type="button" class="btn-lang" data-lang="pt" title="Português">🇵🇹</button>
+      <button type="button" class="btn-lang" data-lang="en" title="English">🇬🇧</button>
+      <button type="button" class="btn-lang" data-lang="es" title="Español">🇪🇸</button>
       <button class="btn-logout" id="btnLogout">Sair</button>
     </div>
   </header>

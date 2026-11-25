@@ -8,6 +8,26 @@
   --texto-secundario: #9d9696;
   --cor-sucesso: #2e7d32;
   --cor-erro: #c62828;
+  --cor-aviso: #f59e0b;
+  --sombra: rgba(0, 0, 0, 0.45);
+  --gradiente-fundo-1: rgba(105, 10, 15, 0.45);
+  --gradiente-fundo-2: rgba(110, 8, 12, 0.4);
+}
+
+[data-theme="light"] {
+  --cor-primaria: #d32f2f;
+  --cor-primaria-dark: #b71c1c;
+  --cor-fundo: #f5f7fa;
+  --cor-superficie: #ffffff;
+  --cor-borda: #e0e0e0;
+  --texto: #1a1a1a;
+  --texto-secundario: #666666;
+  --cor-sucesso: #2e7d32;
+  --cor-erro: #d32f2f;
+  --cor-aviso: #f57c00;
+  --sombra: rgba(0, 0, 0, 0.1);
+  --gradiente-fundo-1: rgba(211, 47, 47, 0.08);
+  --gradiente-fundo-2: rgba(183, 28, 28, 0.06);
 }
 
 * {
@@ -15,6 +35,7 @@
   padding: 0;
   box-sizing: border-box;
   font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 body {
@@ -23,8 +44,8 @@ body {
   justify-content: center;
   align-items: center;
   background:
-    radial-gradient(circle at 28% 35%, rgba(105, 10, 15, 0.45), transparent 28%),
-    radial-gradient(circle at 78% 75%, rgba(110, 8, 12, 0.4), transparent 30%),
+    radial-gradient(circle at 28% 35%, var(--gradiente-fundo-1), transparent 28%),
+    radial-gradient(circle at 78% 75%, var(--gradiente-fundo-2), transparent 30%),
     var(--cor-fundo);
   color: var(--texto);
   padding: 20px;
@@ -35,19 +56,21 @@ body {
   max-width: 520px;
   padding: 34px 35px 32px;
   background: var(--cor-superficie);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--cor-borda);
   border-radius: 20px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 20px 50px var(--sombra);
 }
 
 .form-header {
   text-align: center;
   margin-bottom: 24px;
+  position: relative;
 }
 
 .form-header h1 {
   font-size: 22px;
   margin-bottom: 6px;
+  color: var(--texto);
 }
 
 .subtitle {
@@ -64,7 +87,7 @@ body {
 label {
   display: block;
   margin-bottom: 8px;
-  color: #9d9696;
+  color: var(--texto-secundario);
   font-size: 12px;
 }
 
@@ -80,8 +103,8 @@ select,
 textarea {
   width: 100%;
   padding: 11px 14px;
-  color: #eee;
-  background: #130b0c;
+  color: var(--texto);
+  background: var(--cor-fundo);
   border: 1px solid var(--cor-borda);
   border-radius: 10px;
   outline: none;
@@ -97,7 +120,8 @@ textarea {
 
 input::placeholder,
 textarea::placeholder {
-  color: #777;
+  color: var(--texto-secundario);
+  opacity: 0.7;
 }
 
 input:focus,
@@ -105,6 +129,12 @@ textarea:focus,
 select:focus {
   border-color: var(--cor-primaria);
   box-shadow: 0 0 0 2px rgba(233, 54, 54, 0.08);
+}
+
+[data-theme="light"] input:focus,
+[data-theme="light"] textarea:focus,
+[data-theme="light"] select:focus {
+  box-shadow: 0 0 0 2px rgba(211, 47, 47, 0.1);
 }
 
 input.valido,
@@ -117,6 +147,12 @@ textarea.invalido,
 select.invalido {
   border-color: var(--cor-erro);
   background: rgba(198, 40, 40, 0.08);
+}
+
+[data-theme="light"] input.invalido,
+[data-theme="light"] textarea.invalido,
+[data-theme="light"] select.invalido {
+  background: rgba(211, 47, 47, 0.05);
 }
 
 .erro {
@@ -140,9 +176,18 @@ select.invalido {
   transition: 0.2s;
 }
 
+[data-theme="light"] .btn-primario {
+  background: linear-gradient(180deg, #ef5350, #d32f2f);
+  box-shadow: 0 7px 18px rgba(211, 47, 47, 0.2);
+}
+
 .btn-primario:hover:not(:disabled) {
   background: linear-gradient(180deg, #ff4646, #ed3030);
   transform: translateY(-1px);
+}
+
+[data-theme="light"] .btn-primario:hover:not(:disabled) {
+  background: linear-gradient(180deg, #f44336, #c62828);
 }
 
 .btn-primario:disabled {
@@ -153,7 +198,7 @@ select.invalido {
 .form-footer {
   text-align: center;
   margin-top: 22px;
-  color: #858080;
+  color: var(--texto-secundario);
   font-size: 12px;
 }
 
@@ -182,13 +227,15 @@ select.invalido {
   border-radius: 10px;
   color: #fff;
   font-size: 13px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 8px 24px var(--sombra);
   animation: slideIn 0.3s ease;
 }
 
 .toast.sucesso { background: var(--cor-sucesso); }
 .toast.erro { background: var(--cor-erro); }
 .toast.info { background: #1565c0; }
+
+[data-theme="light"] .toast.info { background: #1976d2; }
 
 @keyframes slideIn {
   from { transform: translateX(120%); opacity: 0; }

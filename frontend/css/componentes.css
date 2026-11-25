@@ -121,3 +121,68 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* Tema para componentes */
+[data-theme="dark"] .modal {
+  background: var(--cor-superficie);
+  color: var(--texto);
+}
+
+[data-theme="dark"] .modal h2 {
+  color: var(--texto);
+}
+
+[data-theme="dark"] .modal p {
+  color: var(--texto-secundario);
+}
+
+[data-theme="dark"] .modal input[type="text"],
+[data-theme="dark"] .modal input[type="number"] {
+  background: var(--cor-fundo);
+  color: var(--texto);
+  border: 1px solid var(--cor-borda);
+}
+
+[data-theme="dark"] .modal-acoes .btn.cancelar {
+  background: var(--cor-fundo);
+  color: var(--texto);
+}
+
+[data-theme="dark"] .empty-state {
+  color: var(--texto-secundario);
+  background: var(--cor-superficie);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+  background: var(--cor-superficie);
+}
+
+/* Botão de tema */
+.btn-tema {
+  background: transparent;
+  border: 1px solid var(--cor-borda);
+  color: var(--texto);
+  font-size: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.btn-tema:hover {
+  background: var(--cor-borda);
+  transform: rotate(20deg);
+}
+
+[data-theme="light"] .btn-tema:hover {
+  background: rgba(0, 0, 0, 0.05);
+}

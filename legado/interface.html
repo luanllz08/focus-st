@@ -566,6 +566,17 @@ body {
 
 </style>
 
+<style>
+.banner-content button:hover{background:#cc0000 !important;}
+.banner-content button:active{background:#990000 !important;}
+</style>
+<style>
+body.light{background:radial-gradient(circle at bottom right,#ff0000 0%,#ffe0e0 40%,#f5f5f5 80%) !important;color:#111 !important;}
+body.light .banner{background:#252525 !important;}
+body.light .sidebar{background:#fff !important;}
+body.light .agenda h3{color:#fff !important;}
+body.light .item{color:#fff !important;}
+</style>
 </head>
 
 
@@ -725,20 +736,13 @@ body {
 
         <div class="banner">
 
-            <div class="banner-content">
-
-                <h2>
-                    Olá, Luan Cardoso!
-                </h2>
-
-                <p>
-                    Bem-vindo
-                </p>
-
+            <div class="banner-content" style="display:flex;gap:8px;align-items:center;">
+                <button id="btnTema" type="button" style="width:44px;height:44px;border:none;border-radius:10px;background:#111;color:#fff;cursor:pointer;font-size:20px;">🌙</button>
+                <button id="btnTemaSol" type="button" style="width:44px;height:44px;border:none;border-radius:10px;background:#111;color:#fff;cursor:pointer;font-size:20px;">☀️</button>
+                <button data-lang="pt" type="button" style="width:44px;height:44px;border:none;border-radius:10px;background:#111;color:#fff;cursor:pointer;font-size:20px;">🇧🇷</button>
+                <button data-lang="en" type="button" style="width:44px;height:44px;border:none;border-radius:10px;background:#111;color:#fff;cursor:pointer;font-size:20px;">🇺🇸</button>
+                <button data-lang="es" type="button" style="width:44px;height:44px;border:none;border-radius:10px;background:#111;color:#fff;cursor:pointer;font-size:20px;">🇪🇸</button>
             </div>
-
-
-            <img src="fundotela.jpeg">
 
         </div>
 
@@ -1266,6 +1270,24 @@ window.onload = function() {
 </script>
 
 
+<script>
+document.querySelectorAll('.banner-content button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    b.style.background='#cc0000';
+    setTimeout(()=>b.style.background='#111',200);
+  });
+});
+if(localStorage.getItem('focus_theme')==='light')document.body.classList.add('light');
+document.getElementById('btnTema').addEventListener('click',()=>{document.body.classList.remove('light');localStorage.setItem('focus_theme','dark');});
+document.getElementById('btnTemaSol').addEventListener('click',()=>{document.body.classList.add('light');localStorage.setItem('focus_theme','light');});
+document.querySelectorAll('.banner-content button[data-lang]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const l=b.dataset.lang;
+    localStorage.setItem('focus_lang',l);
+    document.documentElement.lang=l==='pt'?'pt-BR':l;
+  });
+});
+</script>
 </body>
 
 </html>
