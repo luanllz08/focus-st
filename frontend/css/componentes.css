@@ -186,3 +186,18 @@
 [data-theme="light"] .btn-tema:hover {
   background: rgba(0, 0, 0, 0.05);
 }
+
+@media (max-width: 500px) {
+  .toast-container {
+    left: 12px;
+    right: 12px;
+    top: 12px;
+  }
+  .toast {
+    min-width: 0;
+    width: 100%;
+  }
+  .modal {
+    padding: 20px;
+  }
+}
